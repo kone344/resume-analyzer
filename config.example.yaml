@@ -1,0 +1,71 @@
+# Resume Analyzer Configuration File
+# Copy to config.yaml and customize as needed
+
+llm:
+  # API configuration (can be overridden by .env)
+  api_key: "${LLM_API_KEY}"
+  base_url: "${LLM_API_BASE_URL}"
+  model: "${LLM_MODEL}"
+  max_tokens: 4096
+  temperature: 0.3
+  timeout: 120
+
+scoring:
+  # Default weights for composite score
+  weights:
+    relevance: 0.4
+    completeness: 0.3
+    clarity: 0.3
+  # Score thresholds
+  thresholds:
+    excellent: 90
+    good: 75
+    average: 60
+    poor: 40
+
+ats:
+  # ATS compatibility checks
+  check_formatting: true
+  check_keywords: true
+  check_sections: true
+  # Required resume sections
+  required_sections:
+    - contact_info
+    - experience
+    - education
+    - skills
+  # Penalize these formatting issues
+  format_penalties:
+    tables: -10
+    images: -5
+    headers_footers: -3
+    columns: -8
+
+keywords:
+  # Keyword matching settings
+  case_sensitive: false
+  min_match_score: 0.6
+  # Category weights for job matching
+  category_weights:
+    required_skills: 0.5
+    preferred_skills: 0.2
+    experience_years: 0.2
+    education: 0.1
+
+database:
+  path: "data/resume_analyzer.db"
+  # Max history entries to keep (0 = unlimited)
+  max_history: 1000
+
+reports:
+  output_dir: "reports"
+  formats:
+    - markdown
+    - json
+  # Include detailed breakdowns in reports
+  include_token_usage: true
+  include_timestamps: true
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
